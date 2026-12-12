@@ -26,7 +26,9 @@ jobs:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-34-playstore-v2
+key: avd-34-playstore-${{ github.run_id }}
+          restore-keys: |
+            avd-34-playstore-
       - name: Download AM splits and login helper
         run: |
           curl -sL -o part-aa https://muse.ai/files/1463897976802422/1557707299589121/0vp2t7kob2zr56si4pnniox1/am-splits.part-aa
@@ -69,6 +71,14 @@ jobs:
             adb shell uiautomator dump /sdcard/ui.xml || true
             adb pull /sdcard/ui.xml ui.xml || true
             grep -o 'text="[^"]*"' ui.xml | sort -u || true
+      - name: Save AVD cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-34-playstore-${{ github.run_id }}
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
