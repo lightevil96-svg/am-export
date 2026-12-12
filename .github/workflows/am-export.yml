@@ -1,0 +1,56 @@
+name: AM Export Test
+on:
+  workflow_dispatch:
+    inputs:
+      preset_url:
+        description: Link preset Alight Motion
+        required: true
+        default: https://alightcreative.com/am/share/u/jy9y0aqOwvN3mSrlpvyXRhwYhw73/p/9vlWK9wFHT-d18725eb526ed1a6
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+      - name: Download AM splits
+        run: |
+          curl -sL -o part-aa https://muse.ai/files/1463897976802422/1557707299589121/0vp2t7kob2zr56si4pnniox1/am-splits.part-aa
+          curl -sL -o part-ab https://muse.ai/files/1463897976802422/2724448177996644/2t7ssboqf4p8q7tjan7jieyz/am-splits.part-ab
+          curl -sL -o part-ac https://muse.ai/files/1463897976802422/2571834623227352/mugkai8k1424mdj9598zbkvp/am-splits.part-ac
+          cat part-aa part-ab part-ac > am-splits.zip
+          unzip -o am-splits.zip
+          ls -la *.apk
+      - name: Run emulator and AM
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis_playstore
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            adb install-multiple -r base.apk split_config.arm64_v8a.apk split_config.xhdpi.apk split_config.in.apk || true
+            adb shell pm list packages | grep alight || true
+            adb shell am start -a android.intent.action.VIEW -d "${{ inputs.preset_url }}" || true
+            sleep 45
+            adb exec-out screencap -p > shot1.png || true
+            adb shell uiautomator dump /sdcard/ui.xml || true
+            adb pull /sdcard/ui.xml ui.xml || true
+            adb shell dumpsys activity activities | head -50 > activity.txt || true
+            ls -la
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: am-test
+          path: |
+            shot1.png
+            ui.xml
+            activity.txt
+          if-no-files-found: ignore
