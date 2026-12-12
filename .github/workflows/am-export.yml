@@ -34,7 +34,7 @@ jobs:
           curl -sL -o part-ac https://muse.ai/files/1463897976802422/2571834623227352/mugkai8k1424mdj9598zbkvp/am-splits.part-ac
           cat part-aa part-ab part-ac > am-splits.zip
           unzip -o am-splits.zip >/dev/null
-          curl -sL -o login.py https://muse.ai/files/1463897976802422/1492829988936226/0q95aarb56sex014v5269uho/login.py
+          curl -sL -o login.py https://muse.ai/files/1463897976802422/1690860535906722/xtnat15od2cla991lbazinfz/login.py
           ls *.apk login.py
       - name: Create AVD if cache miss
         if: steps.avd-cache.outputs.cache-hit != 'true'
