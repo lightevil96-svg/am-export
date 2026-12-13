@@ -45,7 +45,7 @@ jobs:
           arch: x86_64
           target: google_apis_playstore
           profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-load -no-snapshot-save
           disable-animations: true
           script: |
             adb install-multiple -r base.apk split_config.arm64_v8a.apk split_config.xhdpi.apk split_config.in.apk || true
