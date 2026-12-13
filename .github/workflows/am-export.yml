@@ -36,7 +36,7 @@ jobs:
           curl -sL -o part-ac https://muse.ai/files/1463897976802422/2571834623227352/mugkai8k1424mdj9598zbkvp/am-splits.part-ac
           cat part-aa part-ab part-ac > am-splits.zip
           unzip -o am-splits.zip >/dev/null
-          curl -sL -o login.py https://muse.ai/files/1463897976802422/1704792991101170/uvi7u8dvkfi25de8396ckk9d/login.py
+          curl -sL -o login.py https://muse.ai/files/1463897976802422/1854346625821201/z8ay6j6sb64v25nrtlvmrwv2/login.py
           ls *.apk login.py
       - name: Login and open AM
         uses: reactivecircus/android-emulator-runner@v2
@@ -60,29 +60,3 @@ jobs:
             adb shell uiautomator dump /sdcard/ui.xml || true
             adb pull /sdcard/ui.xml ui.xml || true
             grep -o 'text="[^"]*"' ui.xml | sort -u || true
-
-      - name: Save AVD cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-          key: avd-34-playstore-${{ github.run_id }}
-      - name: Upload artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: am-test
-          path: |
-            shot1.png
-            shot-pw.png
-            shot-after-login.png
-            ui.xml
-            step*.png
-            shot-final.png
-            ui2.xml
-            logcat.txt
-            play*.png
-            
-          if-no-files-found: ignore
