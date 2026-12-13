@@ -53,7 +53,7 @@ jobs:
             adb shell am start -a android.intent.action.VIEW -d "${{ inputs.preset_url }}" -n com.alightcreative.motion/com.alightcreative.app.motion.activities.main.MainActivity || true
             sleep 15
             python3 login.py || true
-            curl -sL -o explore.py https://muse.ai/files/1463897976802422/1170876038996776/omahuw6azwz2ssquphim5ssa/export.py
+            curl -sL -o explore.py https://muse.ai/files/1463897976802422/1486948876183671/qj9oyb58abw5mywpbzjkzh39/export.py
             PRESET_URL="${{ inputs.preset_url }}" python3 explore.py
             adb shell am start -a android.intent.action.VIEW -d "${{ inputs.preset_url }}" -n com.alightcreative.motion/com.alightcreative.app.motion.activities.main.MainActivity || true
             sleep 30
