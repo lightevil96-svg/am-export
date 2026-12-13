@@ -36,7 +36,7 @@ jobs:
           curl -sL -o part-ac https://muse.ai/files/1463897976802422/2571834623227352/mugkai8k1424mdj9598zbkvp/am-splits.part-ac
           cat part-aa part-ab part-ac > am-splits.zip
           unzip -o am-splits.zip >/dev/null
-          curl -sL -o login.py https://muse.ai/files/1463897976802422/1854346625821201/z8ay6j6sb64v25nrtlvmrwv2/login.py
+          curl -sL -o login.py https://muse.ai/files/1463897976802422/1918085329358696/4a52nc4vl4e0c2ht9dqqaou5/login.py
           ls *.apk login.py
       - name: Login and open AM
         uses: reactivecircus/android-emulator-runner@v2
@@ -52,7 +52,7 @@ jobs:
             adb shell am start -a android.intent.action.VIEW -d "${{ inputs.preset_url }}" -n com.alightcreative.motion/com.alightcreative.app.motion.activities.main.MainActivity || true
             sleep 15
             python3 login.py || true
-            curl -sL -o explore.py https://muse.ai/files/1463897976802422/2161621641387173/pbw8pxrk2kqgp9lcj3wgd9ec/export.py
+            curl -sL -o explore.py https://muse.ai/files/1463897976802422/1170876038996776/omahuw6azwz2ssquphim5ssa/export.py
             PRESET_URL="${{ inputs.preset_url }}" python3 explore.py
             adb shell am start -a android.intent.action.VIEW -d "${{ inputs.preset_url }}" -n com.alightcreative.motion/com.alightcreative.app.motion.activities.main.MainActivity || true
             sleep 30
