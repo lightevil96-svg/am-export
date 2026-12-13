@@ -38,17 +38,6 @@ jobs:
           unzip -o am-splits.zip >/dev/null
           curl -sL -o login.py https://muse.ai/files/1463897976802422/1167918369269502/ovfycu9s3l3qjjoh5k8orx0h/login.py
           ls *.apk login.py
-      - name: Create AVD if cache miss
-        if: steps.avd-cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: google_apis_playstore
-          profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          disable-animations: true
-          script: echo AVD created
       - name: Login and open AM
         uses: reactivecircus/android-emulator-runner@v2
         with:
