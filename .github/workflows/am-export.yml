@@ -60,3 +60,29 @@ jobs:
             adb shell uiautomator dump /sdcard/ui.xml || true
             adb pull /sdcard/ui.xml ui.xml || true
             grep -o 'text="[^"]*"' ui.xml | sort -u || true
+
+      - name: Save AVD cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-34-playstore-${{ github.run_id }}
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: am-test
+          path: |
+            shot1.png
+            shot-pw.png
+            shot-after-login.png
+            ui.xml
+            step*.png
+            shot-final.png
+            ui2.xml
+            logcat.txt
+            play*.png
+            
+          if-no-files-found: ignore
